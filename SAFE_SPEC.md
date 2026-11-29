@@ -24,6 +24,7 @@ String literals must be quoted with either double quotes or single quotes. An un
 
 ## Variables and memory
 
+- Memory management is manual: the programmer is responsible for releasing allocated variable memory with `clean(name)`. The runtime does not automatically delete variables or silently collect unused variable memory.
 - Fixed variable: `var name = value`.
 - Mutable variable: `var.mut name = value`.
 - A fixed variable declares the set of possible values using braces after its initial value, e.g. `var name = first_value{second_value, third_value}`. The runtime may size storage according to the largest permitted value.
@@ -122,3 +123,4 @@ Comparison:
 9. String/list parsing edge cases, escaping, and indexing base.
 10. Exact syntax for binding the result of text replacement.
 11. Background-loop scheduling, shared-memory rules, and stopping behavior.
+12. Exact low-level allocation strategy, allocation failure behavior, and ownership rules for shared fixed-variable storage.
