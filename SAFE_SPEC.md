@@ -9,7 +9,8 @@ Status: living specification. Only confirmed behavior is normative; unresolved d
 - Operating systems: Windows and Linux (confirmed).
 - Target CPU architecture: x86-64 (confirmed).
 - Executable formats: PE64 for Windows and ELF64 for Linux (confirmed).
-- Calling conventions: not yet selected.
+- Internal SAFE runtime convention: a documented platform-neutral register convention; OS-specific entry points adapt to the native ABI.
+- Windows system boundary: x64 Windows ABI; Linux system boundary: x86-64 System V ABI. Core language routines must not call OS APIs directly.
 
 ## Core types and values
 
@@ -19,6 +20,7 @@ The currently defined types are:
 - Boolean: `true` and `false`.
 - There is no separate List variable type. List-like data is stored as comma-separated text and accessed through the list-view syntax below.
 - `None` is used as a value in `var(None)`; its full type semantics are not yet defined.
+- Number representation: IEEE 754 binary64 (double precision), confirmed.
 
 String literals must be quoted with either double quotes or single quotes. An unquoted identifier is resolved as a name; an undefined name produces `NAMENOTFOUND`.
 
@@ -112,8 +114,8 @@ Comparison:
 
 ## Unresolved design decisions
 
-1. Assembler, operating-system targets, executable formats, and calling conventions.
-2. Numeric representation, overflow, division-by-zero, and number formatting.
+1. Detailed Windows/Linux startup, I/O, and linker integration.
+2. Numeric overflow, division-by-zero, and number formatting.
 3. Exact semantics of fixed-variable allowed-value sets and reassignment.
 4. The special variable-creation `for` loop's execution count and body semantics.
 5. Generalization of multi-condition `except` behavior beyond the cases specified above.
