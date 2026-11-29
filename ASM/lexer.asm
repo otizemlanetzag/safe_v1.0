@@ -24,7 +24,8 @@
 %define TOK_SLASH        9
 %define TOK_REMAINDER   10
 %define TOK_PERCENT     11
-%define TOK_EQUAL       12
+%define TOK_ASSIGN      12
+%define TOK_EQUAL       31
 %define TOK_NOT_EQUAL   13
 %define TOK_GREATER     14
 %define TOK_LESS        15
@@ -81,8 +82,9 @@ safe_lex:
     xor r11, r11                ; token count
     xor ebx, ebx                ; source index
 
-    cmp r13, 0xffffffff
-    ja .source_too_large
+    mov eax, r13d
+    cmp r13, rax
+    jne .source_too_large
 
 .scan:
     cmp rbx, r13
@@ -112,11 +114,42 @@ safe_lex:
     jbe .identifier
 .check_underscore:
     cmp al, '_'
-    je .identifier
+    je .underscore_check
     cmp al, '0'
     jb .check_number
     cmp al, '9'
     jbe .number
+
+.underscore_check:
+    ; A lone underscore is the lowercase operator delimiter; otherwise it
+    ; remains valid as part of an identifier.
+    lea rax, [rbx + 1]
+    cmp rax, r13
+    jae .underscore_token
+    movzx eax, byte [r12 + rax]
+    cmp al, 'A'
+    jb .underscore_lower
+    cmp al, 'Z'
+    jbe .identifier
+.underscore_lower:
+    cmp al, 'a'
+    jb .underscore_digit
+    cmp al, 'z'
+    jbe .identifier
+.underscore_digit:
+    cmp al, '0'
+    jb .underscore_next
+    cmp al, '9'
+    jbe .identifier
+.underscore_next:
+    cmp al, '_'
+    je .identifier
+.underscore_token:
+    mov r8d, ebx
+    inc rbx
+    mov r9d, ebx
+    EMIT_TOKEN TOK_UNDERSCORE
+    jmp .scan
 
 .check_number:
     cmp al, '"'
@@ -217,6 +250,7 @@ safe_lex:
 
 .number:
     mov r8d, ebx
+    xor r10d, r10d             ; decimal point already seen?
     inc rbx
 .num_digits:
     cmp rbx, r13
@@ -229,6 +263,8 @@ safe_lex:
 .number_decimal:
     cmp al, '.'
     jne .number_done
+    cmp r10d, 0
+    jne .number_done
     ; Permit one decimal point, only when followed by a digit.
     lea rax, [rbx + 1]
     cmp rax, r13
@@ -238,6 +274,7 @@ safe_lex:
     jb .number_done
     cmp al, '9'
     ja .number_done
+    mov r10d, 1
     inc rbx
     jmp .num_digits
 .num_advance:
@@ -353,8 +390,17 @@ safe_lex:
 .equal:
     mov r8d, ebx
     inc rbx
+    cmp rbx, r13
+    jae .assign_single
+    cmp byte [r12 + rbx], '='
+    jne .assign_single
+    inc rbx
     mov r9d, ebx
     EMIT_TOKEN TOK_EQUAL
+    jmp .scan
+.assign_single:
+    mov r9d, ebx
+    EMIT_TOKEN TOK_ASSIGN
     jmp .scan
 
 .tok_plus:      EMIT_TOKEN TOK_PLUS
