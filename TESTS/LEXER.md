@@ -16,7 +16,7 @@ Input:
 var greeting = "Hello"
 _"WORLD"_
 ```
-Expected: identifiers and punctuation, STRING, NEWLINE, underscore-prefixed lowercase operator tokens as currently lexed only as identifiers/punctuation pending lexer refinement.
+Expected: identifiers and punctuation, STRING, NEWLINE, UNDERSCORE, STRING, UNDERSCORE, NEWLINE.
 
 ## Errors
 - An unterminated single- or double-quoted string returns ERR_UNTERMINATED_STRING.
