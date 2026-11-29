@@ -5,7 +5,10 @@ Status: living specification. Only confirmed behavior is normative; unresolved d
 ## Runtime target
 
 - CPU architecture: x86-64 (ordinary desktop/laptop computers).
-- Assembler, operating systems, executable formats, and calling conventions: not yet selected.
+- Assembler: NASM (confirmed).
+- Operating systems: Windows and Linux (confirmed).
+- Target CPU architecture: x86-64 (confirmed).
+- Executable formats and calling conventions: not yet selected.
 
 ## Core types and values
 
