@@ -57,12 +57,14 @@ global safe_lex
 %macro EMIT_TOKEN 1
     cmp r11, rcx
     jae .capacity_error
-    mov dword [rdx + r11*16 + 0], %1
-    mov dword [rdx + r11*16 + 4], r8d
+    lea rax, [rdx + r11*8]
+    lea rax, [rax + r11*8]
+    mov dword [rax + 0], %1
+    mov dword [rax + 4], r8d
     mov eax, r9d
     sub eax, r8d
-    mov dword [rdx + r11*16 + 8], eax
-    mov dword [rdx + r11*16 + 12], 0
+    mov dword [rax + 8], eax
+    mov dword [rax + 12], 0
     inc r11
 %endmacro
 
