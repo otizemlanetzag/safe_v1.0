@@ -171,7 +171,8 @@ safe_lex:
 
     ; Single-character punctuation/operators.
     mov r8d, ebx
-    lea r9d, [ebx + 1]
+    mov r9d, ebx
+    inc r9d
     inc ebx
     cmp al, '+'
     je .tok_plus
@@ -211,7 +212,8 @@ safe_lex:
 
 .newline:
     mov r8d, ebx
-    lea r9d, [ebx + 1]
+    mov r9d, ebx
+    inc r9d
     inc ebx
     EMIT_TOKEN TOK_NEWLINE
     jmp .scan
