@@ -22,3 +22,7 @@ Expected: identifiers and punctuation, STRING, NEWLINE, underscore-prefixed lowe
 - An unterminated single- or double-quoted string returns ERR_UNTERMINATED_STRING.
 - An unsupported byte returns ERR_INVALID_CHARACTER.
 - An output array that is too small returns ERR_TOKEN_CAPACITY.
+
+## Assignment versus equality
+Input: `var total = 10 == 10`
+Expected kinds: IDENTIFIER, IDENTIFIER, ASSIGN, NUMBER, EQUAL, NUMBER, EOF
