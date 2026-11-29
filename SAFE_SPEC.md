@@ -8,7 +8,8 @@ Status: living specification. Only confirmed behavior is normative; unresolved d
 - Assembler: NASM (confirmed).
 - Operating systems: Windows and Linux (confirmed).
 - Target CPU architecture: x86-64 (confirmed).
-- Executable formats and calling conventions: not yet selected.
+- Executable formats: PE64 for Windows and ELF64 for Linux (confirmed).
+- Calling conventions: not yet selected.
 
 ## Core types and values
 
